@@ -1,0 +1,5 @@
+---
+# vars file for nginx_role
+nginx_port: 8080
+nginx_server_name: "localhost"
+web_root: "/var/www/html"

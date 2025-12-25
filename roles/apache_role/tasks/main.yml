@@ -1,0 +1,24 @@
+---
+# tasks file for apache_role
+- name: Install Apache in role task
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: true
+
+- name: Start Apache in role task
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: yes
+
+- name: Detailed HTTP Apache test with curl
+  ansible.builtin.shell:
+    cmd: curl -I http://localhost
+  register: curl_check
+
+- name: Display Apache detailed curl results
+  ansible.builtin.debug:
+    var: curl_check.stdout_lines
+
+

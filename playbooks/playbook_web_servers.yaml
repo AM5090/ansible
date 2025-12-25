@@ -1,0 +1,6 @@
+- name: Install Nginx & Apache
+  hosts: all
+  become: true
+  roles:
+    - roles/apache_role
+    - roles/nginx_role
